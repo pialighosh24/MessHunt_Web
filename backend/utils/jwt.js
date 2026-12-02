@@ -1,6 +1,12 @@
 const jwt = require('jsonwebtoken');
 
-const getJwtSecret = () => process.env.JWT_SECRET || 'messhunt_dev_jwt_secret_change_in_env';
+const getJwtSecret = () => {
+  const secret = process.env.JWT_SECRET;
+  if (!secret || !String(secret).trim()) {
+    throw new Error('JWT_SECRET is not configured. Set a strong JWT_SECRET in the environment.');
+  }
+  return String(secret);
+};
 
 const signToken = (user) => {
   return jwt.sign(

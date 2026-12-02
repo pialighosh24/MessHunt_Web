@@ -1,5 +1,4 @@
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
 import Navbar from './components/Navbar'
 import AuthNavbar from './components/AuthNavbar'
 import Footer from './components/Footer'
@@ -9,23 +8,40 @@ import DetailsPage from './pages/DetailsPage'
 import DemoPage from './pages/DemoPage'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
+import ForgotPasswordPage from './pages/ForgotPasswordPage'
+import VerifyResetOtpPage from './pages/VerifyResetOtpPage'
+import ResetPasswordPage from './pages/ResetPasswordPage'
 import StudentDashboard from './pages/StudentDashboard'
 import OwnerDashboard from './pages/OwnerDashboard'
 import AdminDashboard from './pages/AdminDashboard'
 import { MHApi } from './services/api'
 
+const LEGACY_HTML_ROUTES = {
+  '/index.html': '/',
+  '/details.html': '/details',
+  '/demo.html': '/demo',
+  '/login.html': '/login',
+  '/register.html': '/register',
+  '/forgot-password.html': '/forgot-password',
+  '/verify-reset-otp.html': '/verify-reset-otp',
+  '/reset-password.html': '/reset-password',
+  '/student-dashboard.html': '/student-dashboard',
+  '/owner-dashboard.html': '/owner-dashboard',
+  '/admin-dashboard.html': '/admin-dashboard',
+}
+
+
+function LegacyRedirect({ to }) {
+  const location = useLocation()
+  return <Navigate to={`${to}${location.search}${location.hash}`} replace />
+}
 function FallbackRoute() {
   const location = useLocation()
-  const isLegacyHtml = location.pathname.toLowerCase().endsWith('.html')
-
-  useEffect(() => {
-    if (isLegacyHtml) {
-      const path = location.pathname + location.search + location.hash
-      window.location.replace(path)
-    }
-  }, [isLegacyHtml, location])
-
-  if (isLegacyHtml) return null
+  const pathname = location.pathname.toLowerCase()
+  const legacyTarget = LEGACY_HTML_ROUTES[pathname]
+  if (legacyTarget) {
+    return <Navigate to={`${legacyTarget}${location.search}${location.hash}`} replace />
+  }
   return <Navigate to="/" replace />
 }
 
@@ -33,9 +49,9 @@ function RoleGuard({ roles, children }) {
   const location = useLocation()
   let user = null
   try { user = MHApi.getUser() } catch { user = null }
-  if (!user) return <Navigate to={`/login.html?next=${encodeURIComponent(location.pathname + location.search)}`} replace />
+  if (!user) return <Navigate to={`/login?next=${encodeURIComponent(location.pathname + location.search)}`} replace />
   if (roles && !roles.includes(user.role)) {
-    const dest = user.role === 'admin' ? '/admin-dashboard.html' : user.role === 'owner' ? '/owner-dashboard.html' : '/student-dashboard.html'
+    const dest = user.role === 'admin' ? '/admin-dashboard' : user.role === 'owner' ? '/owner-dashboard' : '/student-dashboard'
     return <Navigate to={dest} replace />
   }
   return children
@@ -45,7 +61,7 @@ function HomeLayout() {
   return (
     <>
       <Navbar
-        brandHref="/index.html"
+        brandHref="/"
         navLinks={[
           { href: '#search-section', label: 'Search' },
           { href: '#explore', label: 'Listings' },
@@ -62,10 +78,10 @@ function DetailsLayout() {
   return (
     <>
       <Navbar
-        brandHref="/index.html"
+        brandHref="/"
         navLinks={[
-          { href: '/index.html', label: 'Home' },
-          { href: '/index.html#explore', label: 'Explore' },
+          { href: '/', label: 'Home' },
+          { href: '/#explore', label: 'Explore' },
         ]}
       />
       <DetailsPage />
@@ -87,10 +103,10 @@ function DemoLayout() {
   return (
     <>
       <Navbar
-        brandHref="/index.html"
+        brandHref="/"
         navLinks={[
-          { href: '/index.html', label: 'Home' },
-          { href: '/index.html#explore', label: 'Real Listings' },
+          { href: '/', label: 'Home' },
+          { href: '/#explore', label: 'Real Listings' },
         ]}
       />
       <DemoPage />
@@ -102,7 +118,7 @@ function DemoLayout() {
 function DashboardLayout({ navLinks, children }) {
   return (
     <>
-      <Navbar brandHref="/index.html" navLinks={navLinks} />
+      <Navbar brandHref="/" navLinks={navLinks} />
       {children}
     </>
   )
@@ -111,7 +127,7 @@ function DashboardLayout({ navLinks, children }) {
 function LoginLayout() {
   return (
     <>
-      <AuthNavbar rightLink="/register.html" rightLabel="Register" />
+      <AuthNavbar rightLink="/register" rightLabel="Register" />
       <LoginPage />
     </>
   )
@@ -120,8 +136,35 @@ function LoginLayout() {
 function RegisterLayout() {
   return (
     <>
-      <AuthNavbar rightLink="/login.html" rightLabel="Login" />
+      <AuthNavbar rightLink="/login" rightLabel="Login" />
       <RegisterPage />
+    </>
+  )
+}
+
+function ForgotPasswordLayout() {
+  return (
+    <>
+      <AuthNavbar rightLink="/login" rightLabel="Login" />
+      <ForgotPasswordPage />
+    </>
+  )
+}
+
+function VerifyResetOtpLayout() {
+  return (
+    <>
+      <AuthNavbar rightLink="/login" rightLabel="Login" />
+      <VerifyResetOtpPage />
+    </>
+  )
+}
+
+function ResetPasswordLayout() {
+  return (
+    <>
+      <AuthNavbar rightLink="/login" rightLabel="Login" />
+      <ResetPasswordPage />
     </>
   )
 }
@@ -132,28 +175,37 @@ export default function App() {
       <LoginModal />
       <Routes>
         <Route path="/" element={<HomeLayout />} />
-        <Route path="/index.html" element={<HomeLayout />} />
+        <Route path="/index.html" element={<Navigate to="/" replace />} />
 
         <Route path="/details" element={<DetailsLayout />} />
-        <Route path="/details.html" element={<DetailsLayout />} />
+        <Route path="/details.html" element={<LegacyRedirect to="/details" />} />
 
         <Route path="/demo" element={<DemoLayout />} />
-        <Route path="/demo.html" element={<DemoLayout />} />
+        <Route path="/demo.html" element={<Navigate to="/demo" replace />} />
 
         <Route path="/login" element={<LoginLayout />} />
-        <Route path="/login.html" element={<LoginLayout />} />
+        <Route path="/login.html" element={<LegacyRedirect to="/login" />} />
 
         <Route path="/register" element={<RegisterLayout />} />
-        <Route path="/register.html" element={<RegisterLayout />} />
+        <Route path="/register.html" element={<Navigate to="/register" replace />} />
 
-        <Route path="/student-dashboard" element={<RoleGuard roles={['student']}><DashboardLayout navLinks={[{ href: '/index.html', label: 'Home' }, { href: '/index.html#explore', label: 'Explore' }]}><StudentDashboard /></DashboardLayout></RoleGuard>} />
-        <Route path="/student-dashboard.html" element={<RoleGuard roles={['student']}><DashboardLayout navLinks={[{ href: '/index.html', label: 'Home' }, { href: '/index.html#explore', label: 'Explore' }]}><StudentDashboard /></DashboardLayout></RoleGuard>} />
+        <Route path="/forgot-password" element={<ForgotPasswordLayout />} />
+        <Route path="/forgot-password.html" element={<Navigate to="/forgot-password" replace />} />
 
-        <Route path="/owner-dashboard" element={<RoleGuard roles={['owner']}><DashboardLayout navLinks={[{ href: '/index.html', label: 'Home' }]}><OwnerDashboard /></DashboardLayout></RoleGuard>} />
-        <Route path="/owner-dashboard.html" element={<RoleGuard roles={['owner']}><DashboardLayout navLinks={[{ href: '/index.html', label: 'Home' }]}><OwnerDashboard /></DashboardLayout></RoleGuard>} />
+        <Route path="/verify-reset-otp" element={<VerifyResetOtpLayout />} />
+        <Route path="/verify-reset-otp.html" element={<Navigate to="/verify-reset-otp" replace />} />
 
-        <Route path="/admin-dashboard" element={<RoleGuard roles={['admin']}><DashboardLayout navLinks={[{ href: '/index.html', label: 'Home' }]}><AdminDashboard /></DashboardLayout></RoleGuard>} />
-        <Route path="/admin-dashboard.html" element={<RoleGuard roles={['admin']}><DashboardLayout navLinks={[{ href: '/index.html', label: 'Home' }]}><AdminDashboard /></DashboardLayout></RoleGuard>} />
+        <Route path="/reset-password" element={<ResetPasswordLayout />} />
+        <Route path="/reset-password.html" element={<Navigate to="/reset-password" replace />} />
+
+        <Route path="/student-dashboard" element={<RoleGuard roles={['student']}><DashboardLayout navLinks={[{ href: '/', label: 'Home' }, { href: '/#explore', label: 'Explore' }]}><StudentDashboard /></DashboardLayout></RoleGuard>} />
+        <Route path="/student-dashboard.html" element={<Navigate to="/student-dashboard" replace />} />
+
+        <Route path="/owner-dashboard" element={<RoleGuard roles={['owner']}><DashboardLayout navLinks={[{ href: '/', label: 'Home' }]}><OwnerDashboard /></DashboardLayout></RoleGuard>} />
+        <Route path="/owner-dashboard.html" element={<Navigate to="/owner-dashboard" replace />} />
+
+        <Route path="/admin-dashboard" element={<RoleGuard roles={['admin']}><DashboardLayout navLinks={[{ href: '/', label: 'Home' }]}><AdminDashboard /></DashboardLayout></RoleGuard>} />
+        <Route path="/admin-dashboard.html" element={<Navigate to="/admin-dashboard" replace />} />
 
         <Route path="*" element={<FallbackRoute />} />
       </Routes>

@@ -40,7 +40,7 @@ export default function RegisterPage() {
       setAlert({ type: 'success', message: 'Registration successful. Redirecting...' })
       const nextRole = res.user.role
       setTimeout(() => {
-        navigate(nextRole === 'admin' ? '/admin-dashboard.html' : nextRole === 'owner' ? '/owner-dashboard.html' : '/student-dashboard.html', { replace: true })
+        navigate(nextRole === 'admin' ? '/admin-dashboard' : nextRole === 'owner' ? '/owner-dashboard' : '/student-dashboard', { replace: true })
       }, 600)
     } catch (err) {
       setAlert({ type: 'error', message: err.message || 'Registration failed' })
@@ -93,7 +93,7 @@ export default function RegisterPage() {
             <button type="submit" className="btn btn-primary btn-block">Create Account</button>
           </div>
         </form>
-        <p style={{ marginTop: '12px' }}>Already have an account? <a className="inline-link" href="/login.html">Login</a></p>
+        <p style={{ marginTop: '12px' }}>Already have an account? <a className="inline-link" href="/login">Login</a></p>
       </div>
     </main>
   )

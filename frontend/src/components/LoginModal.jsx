@@ -157,7 +157,7 @@ export default function LoginModal() {
           ) : (
             <a
               className="btn btn-light btn-block"
-              href="/demo.html"
+              href="/demo"
               onClick={() => setOpen(false)}
             >
               ✨ Explore Demo Mode (No Login Required)
@@ -165,7 +165,7 @@ export default function LoginModal() {
           )}
           <p style={{ textAlign: 'center', fontSize: '0.9rem', marginTop: '4px' }}>
             Don&apos;t have an account?{' '}
-            <a className="inline-link" href="/register.html" onClick={() => setOpen(false)}>
+            <a className="inline-link" href="/register" onClick={() => setOpen(false)}>
               Register here
             </a>
           </p>

@@ -60,7 +60,7 @@ function MessCard({ mess, onLocate }) {
           <div className="detail-item"><small>Availability</small><strong>{mess.availabilityStatus === 'available' ? 'Available' : 'Unavailable'}</strong></div>
         </div>
         <div className="card-actions" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-          <a className="btn btn-light" data-mh-details="1" href={`details.html?id=${encodeURIComponent(mess._id)}`}>View Details</a>
+          <a className="btn btn-light" data-mh-details="1" href={`/details?id=${encodeURIComponent(mess._id)}`}>View Details</a>
           {hasCoords && onLocate && (
             <button className="btn btn-light" type="button" onClick={() => onLocate(mess._id)}>📍 Locate on Map</button>
           )}
@@ -179,7 +179,7 @@ export default function HomePage() {
       const lat = Number(m.location.lat)
       const lng = Number(m.location.lng)
       bounds.push([lat, lng])
-      const popup = `<div style="min-width:180px"><strong>${escapeHtml(m.name)}</strong><br><span>${escapeHtml([m.area, m.city].filter(Boolean).join(', '))}</span><br><span>₹${Number(m.price || 0)}/month • ${escapeHtml(displayAccommodation(m))}${m.totalRooms ? ` • ${Number(m.totalRooms)} Rooms` : ''}</span><br><a data-mh-details="1" href="details.html?id=${encodeURIComponent(m._id)}">View details</a></div>`
+      const popup = `<div style="min-width:180px"><strong>${escapeHtml(m.name)}</strong><br><span>${escapeHtml([m.area, m.city].filter(Boolean).join(', '))}</span><br><span>₹${Number(m.price || 0)}/month • ${escapeHtml(displayAccommodation(m))}${m.totalRooms ? ` • ${Number(m.totalRooms)} Rooms` : ''}</span><br><a data-mh-details="1" href="/details?id=${encodeURIComponent(m._id)}">View details</a></div>`
       const marker = window.L.marker([lat, lng]).addTo(layer).bindPopup(popup)
       markerByIdRef.current[String(m._id)] = { marker, lat, lng }
     })

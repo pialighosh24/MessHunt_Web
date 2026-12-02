@@ -150,7 +150,7 @@ export default function DemoPage() {
           </div>
         </div>
         <div className="demo-mode-banner-actions">
-          <a className="btn btn-light" href="/index.html#explore">← Back to Real Listings</a>
+          <a className="btn btn-light" href="/#explore">← Back to Real Listings</a>
         </div>
       </div>
 

@@ -1,6 +1,7 @@
 // Shared API helper for MessHunt frontend (ported from js/api.js)
 // Preserves storage keys, JWT/header behavior, role-aware tab auth, and API base logic.
-const DEFAULT_BASE = (typeof window !== 'undefined' && window.location.port === '5000') ? '' : 'http://localhost:5000';
+// Use relative base by default: Vite dev proxy handles /api and /uploads; production is same-origin.
+const DEFAULT_BASE = '';
 export const API_BASE = (typeof window !== 'undefined' && window.MESSHUNT_API_BASE) ? window.MESSHUNT_API_BASE : DEFAULT_BASE;
 
 let tabToken = null;

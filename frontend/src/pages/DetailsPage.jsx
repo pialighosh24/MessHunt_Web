@@ -233,7 +233,7 @@ export default function DetailsPage() {
             >
               🔑 Open Login Pop-Up Box
             </button>
-            <a className="btn btn-demo-nav" href="/demo.html">✨ Explore Demo Mode (No Login)</a>
+            <a className="btn btn-demo-nav" href="/demo">✨ Explore Demo Mode (No Login)</a>
           </div>
         </section>
       </main>
@@ -471,7 +471,7 @@ export default function DetailsPage() {
         </div>
         <div id="reviewFormWrap">
           {!currentUser ? (
-            <div className="alert">Please <a className="inline-link" href="/login.html">login</a> as a student to submit or manage your review.</div>
+            <div className="alert">Please <a className="inline-link" href="/login">login</a> as a student to submit or manage your review.</div>
           ) : currentUser.role !== 'student' ? (
             <div className="muted">Reviews can be submitted from student accounts. You are logged in as <strong>{currentUser.role}</strong>.</div>
           ) : (
@@ -514,7 +514,7 @@ export default function DetailsPage() {
         <div className="panel-header"><h2>Booking Request</h2></div>
         <div id="bookingWrap">
           {!currentUser ? (
-            <div className="alert">Please <a className="inline-link" href="/login.html">login</a> as a student to send a booking request.</div>
+            <div className="alert">Please <a className="inline-link" href="/login">login</a> as a student to send a booking request.</div>
           ) : currentUser.role !== 'student' ? (
             <div className="muted">Booking requests can be created from student accounts. You are logged in as <strong>{currentUser.role}</strong>.</div>
           ) : (
@@ -541,7 +541,7 @@ export default function DetailsPage() {
                 </button>
               </div>
               <div id="bookingSuccessBox" style={{ display: bookingSuccess ? 'block' : 'none', marginTop: '10px' }}>
-                {bookingSuccess && <div className="alert success">Booking request sent to the mess owner! You can track its status in your <a className="inline-link" href="/student-dashboard.html">Student Dashboard</a>.</div>}
+                {bookingSuccess && <div className="alert success">Booking request sent to the mess owner! You can track its status in your <a className="inline-link" href="/student-dashboard">Student Dashboard</a>.</div>}
               </div>
             </form>
           )}

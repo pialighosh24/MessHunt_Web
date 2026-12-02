@@ -370,7 +370,7 @@ export default function OwnerDashboard() {
                   ) : <span className="muted" style={{ fontSize: '0.82rem' }}>No photos uploaded yet</span>}
                 </div>
                 <div className="form-actions">
-                  <a className="btn btn-light" href={`/details.html?id=${encodeURIComponent(m._id)}`}>View</a>
+                  <a className="btn btn-light" href={`/details?id=${encodeURIComponent(m._id)}`}>View</a>
                   <button className="btn btn-light" onClick={(e) => triggerQuickUpload(m._id, e.currentTarget)}>📷 Upload Photos</button>
                   <button className="btn btn-primary" onClick={() => openEdit(m._id)}>Edit</button>
                   <button className="btn btn-danger" onClick={() => deleteListing(m._id)}>Delete</button>
@@ -411,7 +411,7 @@ export default function OwnerDashboard() {
                     <button type="button" className="btn btn-warning" disabled={isRejected} style={isRejected ? { opacity: 0.65, cursor: 'default' } : undefined} onClick={() => updateBooking(bk._id, 'rejected')}>{isRejected ? '✗ Rejected' : 'Reject'}</button>
                     <button type="button" className="btn btn-light" disabled={isPending} style={isPending ? { opacity: 0.65, cursor: 'default' } : undefined} onClick={() => updateBooking(bk._id, 'pending')}>{isPending ? '• Pending' : 'Mark Pending'}</button>
                     <button type="button" className="btn btn-light" onClick={() => updateBooking(bk._id, bk.status || 'pending')}>Save Note</button>
-                    {messId ? <a className="btn btn-light" href={`/details.html?id=${encodeURIComponent(messId)}`}>View Mess</a> : null}
+                    {messId ? <a className="btn btn-light" href={`/details?id=${encodeURIComponent(messId)}`}>View Mess</a> : null}
                     <button type="button" className="btn btn-danger" onClick={() => deleteBooking(bk._id)}>Delete</button>
                   </div>
                 </div>
@@ -443,7 +443,7 @@ export default function OwnerDashboard() {
                   </div>
                   <p style={{ marginTop: '6px', color: '#334155' }}>{r.comment || 'No comment provided.'}</p>
                   <div className="form-actions" style={{ marginTop: '8px' }}>
-                    {messId ? <a className="btn btn-light" href={`/details.html?id=${encodeURIComponent(messId)}#reviewsPanel`}>View on Mess Page</a> : null}
+                    {messId ? <a className="btn btn-light" href={`/details?id=${encodeURIComponent(messId)}#reviewsPanel`}>View on Mess Page</a> : null}
                     <button type="button" className="btn btn-danger" onClick={() => deleteReview(r._id)}>Delete Review</button>
                   </div>
                 </div>

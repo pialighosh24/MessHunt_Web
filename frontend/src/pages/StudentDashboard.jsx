@@ -187,7 +187,7 @@ export default function StudentDashboard() {
         <div id="favouritesList" className="list">
           {loadingFavs ? <div className="loading-state">Loading favourites...</div>
             : favErr ? <div className="error-state">{favErr}</div>
-            : favs.length === 0 ? <div className="empty-state">No favourites yet. <a className="inline-link" href="/index.html#explore">Explore listings</a>.</div>
+            : favs.length === 0 ? <div className="empty-state">No favourites yet. <a className="inline-link" href="/#explore">Explore listings</a>.</div>
             : favs.map(f => {
                 const m = f.mess; if (!m) return null
                 return (
@@ -197,7 +197,7 @@ export default function StudentDashboard() {
                       <div className="muted">📍 {[m.area, m.address, m.city].filter(Boolean).join(', ') || 'N/A'} • ₹{Number(m.price || 0)} • ⭐ {Number(m.averageRating || 0).toFixed(1)}</div>
                     </div>
                     <div className="form-actions" style={{ margin: 0 }}>
-                      <a className="btn btn-light" href={`/details.html?id=${encodeURIComponent(m._id)}`}>View</a>
+                      <a className="btn btn-light" href={`/details?id=${encodeURIComponent(m._id)}`}>View</a>
                       <button className="btn btn-danger" onClick={() => removeFav(m._id)}>Remove</button>
                     </div>
                   </div>
@@ -225,7 +225,7 @@ export default function StudentDashboard() {
                   {b.ownerNote ? <div><strong>Owner note:</strong> {b.ownerNote}</div> : null}
                 </div>
                 <div className="form-actions">
-                  {b.mess?._id ? <a className="btn btn-light" href={`/details.html?id=${encodeURIComponent(b.mess._id)}`}>View Mess</a> : null}
+                  {b.mess?._id ? <a className="btn btn-light" href={`/details?id=${encodeURIComponent(b.mess._id)}`}>View Mess</a> : null}
                   {(b.status === 'pending' || b.status === 'accepted') ? <button className="btn btn-light" onClick={() => cancelBooking(b._id)}>Cancel Request</button> : null}
                   <button className="btn btn-danger" onClick={() => deleteBooking(b._id)}>Delete</button>
                 </div>

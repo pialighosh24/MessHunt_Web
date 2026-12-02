@@ -2,13 +2,13 @@ import { useEffect, useState } from 'react'
 import { MHApi } from '../services/api'
 
 function getDashboardPath(role) {
-  if (role === 'admin') return 'admin-dashboard.html'
-  if (role === 'owner') return 'owner-dashboard.html'
-  return 'student-dashboard.html'
+  if (role === 'admin') return '/admin-dashboard'
+  if (role === 'owner') return '/owner-dashboard'
+  return '/student-dashboard'
 }
 
 export default function Navbar({
-  brandHref = '/index.html',
+  brandHref = '/',
   navLinks = [
     { href: '#search-section', label: 'Search' },
     { href: '#explore', label: 'Listings' },
@@ -35,7 +35,7 @@ export default function Navbar({
     try { await MHApi.request('/api/auth/logout', { method: 'POST' }) } catch { /* ignore */ }
     try { MHApi.clearAuth() } catch { /* ignore */ }
     setUser(null)
-    window.location.href = 'index.html'
+    window.location.href = '/'
   }
 
   return (
@@ -60,11 +60,11 @@ export default function Navbar({
         {navLinks.map((l) => <a key={l.href + l.label} href={l.href}>{l.label}</a>)}
       </nav>
       <div className="nav-actions" id="navAuthArea">
-        <a className="btn btn-demo-nav" id="exploreDemoNavBtn" href="/demo.html">✨ Explore Demo</a>
+        <a className="btn btn-demo-nav" id="exploreDemoNavBtn" href="/demo">✨ Explore Demo</a>
         {!user ? (
           <>
-            <a className="btn btn-light" href="/login.html">Login</a>
-            <a className="btn btn-primary" href="/register.html">Register</a>
+            <a className="btn btn-light" href="/login">Login</a>
+            <a className="btn btn-primary" href="/register">Register</a>
           </>
         ) : (
           <>
@@ -74,7 +74,7 @@ export default function Navbar({
             >
               {`${user.name || user.email} (${user.role})`}
             </span>
-            <a className="btn btn-light" href={`/${getDashboardPath(user.role)}`}>Dashboard</a>
+            <a className="btn btn-light" href={getDashboardPath(user.role)}>Dashboard</a>
             <button className="btn btn-primary" id="mhLogoutBtn" type="button" onClick={onLogout}>Logout</button>
           </>
         )}

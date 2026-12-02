@@ -44,19 +44,19 @@ export function showToast(message, type = 'info') {
 }
 
 export function getDashboardPath(role) {
-  if (role === 'admin') return 'admin-dashboard.html';
-  if (role === 'owner') return 'owner-dashboard.html';
-  return 'student-dashboard.html';
+  if (role === 'admin') return '/admin-dashboard';
+  if (role === 'owner') return '/owner-dashboard';
+  return '/student-dashboard';
 }
 
 export function requireRole(roles) {
   const user = typeof window !== 'undefined' ? window.MHApi?.getUser?.() : null;
   if (!user) {
-    if (typeof window !== 'undefined') window.location.href = 'login.html';
+    if (typeof window !== 'undefined') window.location.href = '/login';
     return null;
   }
   if (roles && !roles.includes(user.role)) {
-    if (typeof window !== 'undefined') window.location.href = 'index.html';
+    if (typeof window !== 'undefined') window.location.href = '/';
     return null;
   }
   return user;
@@ -68,8 +68,8 @@ export function renderNavAuth(containerId = 'navAuthArea') {
   const user = typeof window !== 'undefined' ? window.MHApi?.getUser?.() : null;
   if (!user) {
     el.innerHTML = `
-      <a class="btn btn-light" href="login.html">Login</a>
-      <a class="btn btn-primary" href="register.html">Register</a>`;
+      <a class="btn btn-light" href="/login">Login</a>
+      <a class="btn btn-primary" href="/register">Register</a>`;
     return;
   }
   const dash = getDashboardPath(user.role);
@@ -80,7 +80,7 @@ export function renderNavAuth(containerId = 'navAuthArea') {
   document.getElementById('mhLogoutBtn')?.addEventListener('click', async () => {
     try { await window.MHApi.request('/api/auth/logout', { method: 'POST' }); } catch { /* ignore logout request failure */ }
     window.MHApi.clearAuth();
-    window.location.href = 'index.html';
+    window.location.href = '/';
   });
 }
 

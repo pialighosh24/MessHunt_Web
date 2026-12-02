@@ -3,9 +3,9 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { MHApi } from '../services/api'
 
 function getDashboardPath(role) {
-  if (role === 'admin') return '/admin-dashboard.html'
-  if (role === 'owner') return '/owner-dashboard.html'
-  return '/student-dashboard.html'
+  if (role === 'admin') return '/admin-dashboard'
+  if (role === 'owner') return '/owner-dashboard'
+  return '/student-dashboard'
 }
 
 export default function LoginPage() {
@@ -64,7 +64,10 @@ export default function LoginPage() {
             <button type="submit" className="btn btn-primary btn-block">Login</button>
           </div>
         </form>
-        <p style={{ marginTop: '12px' }}>Don&apos;t have an account? <a className="inline-link" href="/register.html">Register</a></p>
+        <p style={{ marginTop: '12px', marginBottom: '0' }}>
+          <a className="inline-link" href="/forgot-password">Forgot Password?</a>
+        </p>
+        <p style={{ marginTop: '8px' }}>Don&apos;t have an account? <a className="inline-link" href="/register">Register</a></p>
       </div>
     </main>
   )

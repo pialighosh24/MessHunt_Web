@@ -306,7 +306,7 @@ export default function AdminDashboard() {
                     />
                   </div>
                   <div className="form-actions" style={{ marginTop: '8px' }}>
-                    <a className="btn btn-light" href={`/details.html?id=${encodeURIComponent(m._id)}`}>View</a>
+                    <a className="btn btn-light" href={`/details?id=${encodeURIComponent(m._id)}`}>View</a>
                     <button type="button" className="btn btn-primary" disabled={isApproved} style={isApproved ? { opacity: 0.65, cursor: 'default' } : undefined} onClick={() => setApproval(m._id, 'approved')}>{isApproved ? '✓ Approved' : 'Approve'}</button>
                     <button type="button" className="btn btn-light" disabled={isPending} style={isPending ? { opacity: 0.65, cursor: 'default' } : undefined} onClick={() => setApproval(m._id, 'pending')}>{isPending ? '• Pending' : 'Mark Pending'}</button>
                     <button type="button" className="btn btn-warning" disabled={isRejected} style={isRejected ? { opacity: 0.65, cursor: 'default' } : undefined} onClick={() => setApproval(m._id, 'rejected')}>{isRejected ? '✗ Rejected' : 'Reject'}</button>
@@ -368,7 +368,7 @@ export default function AdminDashboard() {
                   <button type="button" className="btn btn-light" onClick={() => updateReport(r._id, 'dismissed')}>Dismiss</button>
                   {r.targetType === 'mess' && r.targetId ? (
                     <>
-                      <a className="btn btn-light" href={`/details.html?id=${encodeURIComponent(r.targetId)}`}>View Mess</a>
+                      <a className="btn btn-light" href={`/details?id=${encodeURIComponent(r.targetId)}`}>View Mess</a>
                       <button type="button" className="btn btn-warning" onClick={() => updateReport(r._id, 'resolved', { suspendMess: true })}>Suspend Reported Mess</button>
                     </>
                   ) : null}
@@ -408,7 +408,7 @@ export default function AdminDashboard() {
                   </div>
                   <p style={{ marginTop: '6px' }}>{r.comment || ''}</p>
                   <div className="form-actions" style={{ marginTop: '8px' }}>
-                    {messId ? <a className="btn btn-light" href={`/details.html?id=${encodeURIComponent(messId)}#reviewsPanel`}>View on Mess Page</a> : null}
+                    {messId ? <a className="btn btn-light" href={`/details?id=${encodeURIComponent(messId)}#reviewsPanel`}>View on Mess Page</a> : null}
                     <button type="button" className="btn btn-light" onClick={() => moderateReview(r)}>{r.isHidden ? 'Unhide Review' : 'Hide Review'}</button>
                     <button type="button" className="btn btn-danger" onClick={() => deleteReview(r._id)}>Delete Review</button>
                   </div>

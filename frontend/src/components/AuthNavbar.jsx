@@ -1,7 +1,7 @@
-export default function AuthNavbar({ rightLink = '/register.html', rightLabel = 'Register' }) {
+export default function AuthNavbar({ rightLink = '/register', rightLabel = 'Register' }) {
   return (
     <header className="navbar">
-      <a href="/index.html" className="brand" aria-label="MessHunt Home">
+      <a href="/" className="brand" aria-label="MessHunt Home">
         <img
           src="/assets/logo.svg"
           alt="MessHunt"

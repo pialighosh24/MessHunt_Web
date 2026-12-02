@@ -21,8 +21,8 @@ const register = asyncHandler(async (req, res) => {
   }
 
   let normalizedRole = (role || 'student').toLowerCase();
-  if (!['student', 'owner', 'admin'].includes(normalizedRole)) {
-    return res.status(400).json({ success: false, message: 'Invalid role.' });
+  if (!['student', 'owner'].includes(normalizedRole)) {
+    return res.status(400).json({ success: false, message: 'Public registration is only available for student or owner accounts.' });
   }
 
   const existing = await User.findOne({ email: String(email).trim().toLowerCase() });
